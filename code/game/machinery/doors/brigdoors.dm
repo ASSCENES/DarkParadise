@@ -383,6 +383,9 @@
 	switch(action)
 		if("prisoner_name")
 			if(params["prisoner_name"])
+				// Only accept a name that is one of the options offered in the UI.
+				if(!(params["prisoner_name"] in ui_static_data(usr)["spns"]))
+					return
 				prisoner_name = params["prisoner_name"]
 			else
 				var/new_name = tgui_input_text(usr, "Prisoner Name:", name, prisoner_name, MAX_NAME_LEN)
